@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pypdf
+python-dotenv
+python-multipart
+chromadb
+sentence-transformers
+groq
