@@ -13,8 +13,15 @@ __pycache__/
 .env.*
 !.env.example
 
+<<<<<<< HEAD
 # Uploaded user documents
 backend/uploads/
+=======
+# Python virtual environment
+.venv/
+venv/
+venv/
+>>>>>>> 1a1a7f3393888c18406cf30195d0b57151412937
 
 # Vector database storage
 chroma_db/
