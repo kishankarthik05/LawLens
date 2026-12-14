@@ -7,7 +7,6 @@ from pydantic import BaseModel
 from backend.answer_service import answer_question
 from backend.document_processor import process_document
 
-import shutil
 
 app = FastAPI(
     title="LawLens API",
@@ -25,10 +24,10 @@ class QuestionRequest(BaseModel):
 
 
 @app.get("/")
-def read_root():
+def home():
     return {
-        "message": "LawLens API is running",
-        "status": "healthy"
+        "message": "Welcome to LawLens API!",
+        "status": "running"
     }
 
 
@@ -58,7 +57,7 @@ def ask_question(request: QuestionRequest):
 
 # PDF upload and processing
 @app.post("/upload")
-async def upload_pdf(file: UploadFile = File(...)):
+async def upload_document(file: UploadFile = File(...)):
 
     if not file.filename or Path(file.filename).suffix.lower() != ".pdf":
         raise HTTPException(
@@ -97,8 +96,8 @@ async def upload_pdf(file: UploadFile = File(...)):
         return {
             "message": "PDF uploaded and processed successfully.",
             "filename": safe_filename,
-            "chunks_processed": len(chunks),
-            "total_chunks": len(chunks)
+            "total_chunks": len(chunks),
+            "chunks": chunks
         }
 
     except HTTPException:
@@ -120,7 +119,6 @@ async def upload_pdf(file: UploadFile = File(...)):
 # List uploaded documents
 @app.get("/documents")
 def list_documents():
-
     documents = []
 
     for pdf_file in UPLOAD_FOLDER.glob("*.pdf"):
@@ -138,7 +136,6 @@ def list_documents():
 # Delete an uploaded document
 @app.delete("/documents/{filename}")
 def delete_document(filename: str):
-
     safe_filename = Path(filename).name
 
     if safe_filename != filename or not safe_filename.lower().endswith(".pdf"):
@@ -166,7 +163,6 @@ def delete_document(filename: str):
 # Get document information
 @app.get("/documents/{filename}")
 def get_document(filename: str):
-
     safe_filename = Path(filename).name
 
     if safe_filename != filename or not safe_filename.lower().endswith(".pdf"):

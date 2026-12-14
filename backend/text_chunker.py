@@ -1,3 +1,4 @@
+
 def chunk_pages(pages, chunk_size=1000, overlap=200):
     """
     Divide extracted PDF text into smaller chunks.
@@ -36,8 +37,8 @@ def chunk_pages(pages, chunk_size=1000, overlap=200):
 
 
 if __name__ == "__main__":
-    from pdf_extractor import extract_text_from_pdf
     from pathlib import Path
+    from backend.pdf_extractor import extract_text_from_pdf
 
     docs_folder = Path(__file__).parent / "docs"
 
