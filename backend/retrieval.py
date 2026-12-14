@@ -1,20 +1,28 @@
-
+﻿
 import chromadb
+from pathlib import Path
 from sentence_transformers import SentenceTransformer
+
+# Locate the backend directory
+BACKEND_DIR = Path(__file__).resolve().parent
+
+# Use the same ChromaDB location as Member 2
+CHROMA_PATH = BACKEND_DIR / "chroma_db"
 
 # Load embedding model
 embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 
 # Connect to ChromaDB
-client = chromadb.PersistentClient(path="./chroma_db")
+client = chromadb.PersistentClient(path=str(CHROMA_PATH))
 
 # Access LawLens collection
 collection = client.get_or_create_collection(
-    name="law_documents"
+    name="law_documents",
+    metadata={"hnsw:space": "cosine"}
 )
 
 
-def retrieve_relevant_chunks(query, top_k=5):
+def retrieve_relevant_chunks(query: str, top_k: int = 5) -> list:
     """Retrieve relevant document chunks from ChromaDB."""
 
     if not query or not query.strip():

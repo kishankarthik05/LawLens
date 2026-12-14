@@ -1,4 +1,4 @@
-﻿def chunk_pages(pages, chunk_size=1000, overlap=200):
+def chunk_pages(pages, chunk_size=1000, overlap=200):
     """
     Divide extracted PDF text into smaller chunks.
 

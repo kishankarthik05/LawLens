@@ -44,8 +44,9 @@ def prepare_rag_input(query: str, top_k: int = 5) -> dict:
         source = metadata.copy()
 
         # Support both original 'page' and normalized 'page_number'
-        if "page" in metadata:
-            source["page_number"] = metadata["page"]
+        page_number = metadata.get("page_number", metadata.get("page"))
+        if page_number is not None:
+            source["page_number"] = page_number
 
         if chunk_id is not None:
             source["chunk_id"] = chunk_id
@@ -62,7 +63,7 @@ def prepare_rag_input(query: str, top_k: int = 5) -> dict:
             source_label = f"[Source {index}]"
 
             filename = metadata.get("filename")
-            page = metadata.get("page")
+            page = metadata.get("page_number", metadata.get("page"))
             document_id = metadata.get("document_id")
 
             if filename:

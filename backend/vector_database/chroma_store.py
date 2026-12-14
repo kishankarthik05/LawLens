@@ -2,7 +2,7 @@
 import chromadb
 from pathlib import Path
 
-from embeddings.embedding_generator import generate_embeddings
+from backend.embeddings.embedding_generator import generate_embeddings
 
 
 # Store the database inside the backend folder
