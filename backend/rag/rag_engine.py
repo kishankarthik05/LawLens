@@ -23,7 +23,6 @@ def prepare_rag_input(
     for index, chunk in enumerate(retrieved_chunks, start=1):
         text = chunk.get("text", "")
         metadata = dict(chunk.get("metadata") or {})
-
         chunk_id = chunk.get("chunk_id") or metadata.get("chunk_id")
 
         source = metadata.copy()

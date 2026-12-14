@@ -1,4 +1,4 @@
-﻿# Python virtual environments
+# Python virtual environments
 venv/
 .venv/
 backend/venv/
@@ -13,10 +13,8 @@ __pycache__/
 .env.*
 !.env.example
 
-# Uploaded user documents
+# Uploaded documents and vector database
 backend/uploads/
-
-# Vector database storage
 chroma_db/
 backend/chroma_db/
 
@@ -26,36 +24,16 @@ backend/chroma_db/
 .DS_Store
 Thumbs.db
 
-# Local nested project copy and temporary backups
+# Local project copies and backups
 LawLens-main/
 backup-before-update/
-
-# Python virtual environments
-venv/
-.venv/
-backend/venv/
-backend/.venv/
-
-# Python cache and generated files
-__pycache__/
-*.py[cod]
-
-# Environment secrets
-.env
-.env.*
-!.env.example
-
-# Uploaded documents and vector database
-backend/uploads/
-backend/chroma_db/
+*.backup.py
+*.backup.jsx
+*.sources-backup.jsx
 
 # Frontend generated files
 frontend/**/node_modules/
 frontend/**/dist/
 
-# Temporary backup files
-*.backup.py
-*.sources-backup.jsx
-
-# Local frontend backups
-*.backup.jsx
+# Logs
+*.log

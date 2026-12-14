@@ -1,4 +1,5 @@
 ﻿from pathlib import Path
+import hashlib
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from pydantic import BaseModel
@@ -13,6 +14,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Persistent document storage
 UPLOAD_FOLDER = Path(__file__).parent / "uploads"
 UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 
@@ -35,6 +37,7 @@ def health_check():
     return {"status": "healthy"}
 
 
+# Document-specific Groq AI question answering
 @app.post("/ask")
 def ask_question(request: QuestionRequest):
     try:
@@ -56,6 +59,7 @@ def ask_question(request: QuestionRequest):
         )
 
 
+# PDF upload and processing
 @app.post("/upload")
 async def upload_document(file: UploadFile = File(...)):
 
@@ -109,6 +113,7 @@ async def upload_document(file: UploadFile = File(...)):
         raise
 
     except Exception:
+        # Never delete an existing document during a failed re-upload.
         if created_new_file and file_path.exists():
             file_path.unlink()
 
@@ -120,14 +125,16 @@ async def upload_document(file: UploadFile = File(...)):
     finally:
         await file.close()
 
+
+# List uploaded documents
 @app.get("/documents")
 def list_documents():
     documents = []
 
     for pdf_file in UPLOAD_FOLDER.glob("*.pdf"):
-        import hashlib
-
-        document_id = hashlib.sha256(pdf_file.read_bytes()).hexdigest()
+        document_id = hashlib.sha256(
+            pdf_file.read_bytes()
+        ).hexdigest()
 
         documents.append({
             "filename": pdf_file.name,
@@ -141,6 +148,7 @@ def list_documents():
     }
 
 
+# Delete an uploaded document
 @app.delete("/documents/{filename}")
 def delete_document(filename: str):
     safe_filename = Path(filename).name
@@ -167,6 +175,7 @@ def delete_document(filename: str):
     }
 
 
+# Get document information
 @app.get("/documents/{filename}")
 def get_document(filename: str):
     safe_filename = Path(filename).name
@@ -185,9 +194,9 @@ def get_document(filename: str):
             detail="Document not found."
         )
 
-    import hashlib
-
-    document_id = hashlib.sha256(file_path.read_bytes()).hexdigest()
+    document_id = hashlib.sha256(
+        file_path.read_bytes()
+    ).hexdigest()
 
     return {
         "filename": safe_filename,
@@ -195,4 +204,3 @@ def get_document(filename: str):
         "file_size_bytes": file_path.stat().st_size,
         "status": "available"
     }
-
