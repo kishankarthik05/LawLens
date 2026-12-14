@@ -11,6 +11,8 @@ def process_document(pdf_path):
     """
     Extract text from a PDF, divide it into chunks,
     and store the chunks in ChromaDB.
+    Extract text from a PDF and divide it into chunks.
+    Each chunk retains its page number and document name.
     """
 
     pdf_path = Path(pdf_path)

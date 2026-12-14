@@ -1,35 +1,31 @@
 
-# Environment variables and secret keys
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# Python virtual environment
-venv/
+# Python virtual environments
 .venv/
+venv/
+backend/venv/
+backend/.venv/
 
-# Python cache
+# Python cache files
 __pycache__/
 *.py[cod]
 
-# Node.js dependencies
-node_modules/
+# Uploaded user documents
+backend/uploads/
 
-# Build files
-dist/
-build/
-
-# ChromaDB generated database
+# Vector database storage
 chroma_db/
+backend/chroma_db/
 
-# IDE settings
+# IDE and operating system files
 .vscode/
-
-# Operating system files
+.idea/
 .DS_Store
 Thumbs.db
 
 # Logs
 *.log
-
-.env
