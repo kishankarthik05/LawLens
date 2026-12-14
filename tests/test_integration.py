@@ -1,5 +1,4 @@
-
-from unittest.mock import patch
+﻿from unittest.mock import patch
 
 from backend.answer_service import answer_question
 
@@ -16,12 +15,11 @@ def test_answer_question_success(mock_rag, mock_groq):
         ]
     }
 
-    mock_groq.return_value = (
-        "The notice period is 30 days."
-    )
+    mock_groq.return_value = "The notice period is 30 days."
 
     result = answer_question(
-        query="What is the notice period?"
+        query="What is the notice period?",
+        document_id="test-document-id"
     )
 
     assert result["question"] == "What is the notice period?"
@@ -32,7 +30,8 @@ def test_answer_question_success(mock_rag, mock_groq):
 
     mock_rag.assert_called_once_with(
         query="What is the notice period?",
-        top_k=5
+        top_k=5,
+        document_id="test-document-id"
     )
 
     mock_groq.assert_called_once_with(
@@ -68,12 +67,14 @@ def test_answer_question_custom_top_k(mock_rag, mock_groq):
 
     result = answer_question(
         query="What is the rent?",
-        top_k=3
+        top_k=3,
+        document_id="rent-document-id"
     )
 
     assert result["answer"] == "The rent is 10000."
 
     mock_rag.assert_called_once_with(
         query="What is the rent?",
-        top_k=3
+        top_k=3,
+        document_id="rent-document-id"
     )

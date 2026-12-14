@@ -1,5 +1,4 @@
-
-from pathlib import Path
+﻿from pathlib import Path
 import hashlib
 
 from backend.pdf_extractor import extract_text_from_pdf
@@ -31,7 +30,6 @@ def process_document(pdf_path):
             "text": chunk["text"]
         })
 
-    # Prepare data for ChromaDB
     texts = [chunk["text"] for chunk in processed_chunks]
 
     metadatas = [
@@ -48,7 +46,6 @@ def process_document(pdf_path):
         for chunk in processed_chunks
     ]
 
-    # Store document chunks in ChromaDB
     if texts:
         store_document_chunks(
             chunks=texts,
@@ -56,7 +53,10 @@ def process_document(pdf_path):
             ids=ids
         )
 
-    return processed_chunks
+    return {
+        "document_id": document_id,
+        "chunks": processed_chunks
+    }
 
 
 if __name__ == "__main__":
@@ -65,8 +65,10 @@ if __name__ == "__main__":
     for pdf_file in docs_folder.glob("*.pdf"):
         print(f"\nProcessing: {pdf_file.name}")
 
-        chunks = process_document(pdf_file)
+        result = process_document(pdf_file)
+        chunks = result["chunks"]
 
+        print(f"Document ID: {result['document_id']}")
         print(f"Total chunks: {len(chunks)}")
 
         for chunk in chunks[:2]:

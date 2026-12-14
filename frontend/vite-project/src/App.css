@@ -1,4 +1,4 @@
-
+﻿
 * {
   margin: 0;
   padding: 0;
@@ -1050,3 +1050,33 @@ button {
     height: 32px;
   }
 }
+/* Assistant responses */
+.assistant-message .message-avatar {
+  background: var(--accent);
+  color: white;
+}
+
+.message-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.message-sources {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.message-sources strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.message-sources div {
+  color: var(--muted);
+}
+
+

@@ -1,12 +1,9 @@
-﻿
-import chromadb
+﻿import chromadb
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
 
 # Locate the backend directory
 BACKEND_DIR = Path(__file__).resolve().parent
-
-# Use the same ChromaDB location as Member 2
 CHROMA_PATH = BACKEND_DIR / "chroma_db"
 
 # Load embedding model
@@ -22,8 +19,12 @@ collection = client.get_or_create_collection(
 )
 
 
-def retrieve_relevant_chunks(query: str, top_k: int = 5) -> list:
-    """Retrieve relevant document chunks from ChromaDB."""
+def retrieve_relevant_chunks(
+    query: str,
+    top_k: int = 5,
+    document_id: str = None
+) -> list:
+    """Retrieve relevant chunks, optionally restricted to one document."""
 
     if not query or not query.strip():
         raise ValueError("Query cannot be empty")
@@ -33,11 +34,17 @@ def retrieve_relevant_chunks(query: str, top_k: int = 5) -> list:
 
     query_embedding = embedding_model.encode(query).tolist()
 
-    results = collection.query(
-        query_embeddings=[query_embedding],
-        n_results=top_k,
-        include=["documents", "metadatas", "distances"]
-    )
+    query_options = {
+        "query_embeddings": [query_embedding],
+        "n_results": top_k,
+        "include": ["documents", "metadatas", "distances"]
+    }
+
+    # Restrict retrieval to the selected document when supplied.
+    if document_id:
+        query_options["where"] = {"document_id": document_id}
+
+    results = collection.query(**query_options)
 
     chunks = []
 
